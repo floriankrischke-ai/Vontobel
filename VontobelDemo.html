@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vontobel EMD">
+<meta name="theme-color" content="#F7F3EC">
+<title>Vontobel EMD — Interactive Paper Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#B8831E;--gold-bg:#C8973A;--gold-tint:#F5EDD5;--gold-pale:#FBF7EE;
+  --ivory:#F7F3EC;--ink:#1C1409;
+  --ink70:rgba(28,20,9,0.7);--ink50:rgba(28,20,9,0.5);--ink30:rgba(28,20,9,0.3);
+  --ink12:rgba(28,20,9,0.12);--ink06:rgba(28,20,9,0.06);--ink03:rgba(28,20,9,0.03);
+  --green:#1F7A52;--green-bg:#EBF7F1;--green-border:#A8DFC5;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+
+html,body{
+  min-height:100vh;font-family:var(--sans);
+  background:var(--ivory);color:var(--ink);overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+.glow{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(200,151,58,0.08) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+
+/* ── TOP BAR ── */
+.top-bar{
+  width:100%;padding:20px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--ink06);
+}
+.brand-mark{display:flex;align-items:center;gap:11px}
+.v-logo{width:34px;height:34px;border-radius:8px;background:var(--gold-bg);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:600;color:#fff;box-shadow:0 2px 12px rgba(200,151,58,0.30)}
+.brand-name{font-size:13px;font-weight:400;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink50)}
+.concept-badge{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,131,30,0.4);border-radius:5px;padding:4px 11px;font-weight:500}
+
+/* ── STAGE — phone-centric ── */
+.stage{
+  flex:1;display:flex;align-items:flex-start;justify-content:center;
+  padding:36px 24px 48px;gap:40px;width:100%;
+}
+
+/* ── SIDE NAV — minimal step indicator ── */
+.side-nav{
+  width:160px;flex-shrink:0;
+  padding-top:60px;
+  display:flex;flex-direction:column;gap:0;
+}
+.step-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;cursor:pointer;
+  border-left:2px solid var(--ink06);
+  padding-left:14px;
+  transition:border-color 0.2s;
+}
+.step-item:hover{border-left-color:rgba(200,151,58,0.35)}
+.step-item.active{border-left-color:var(--gold-bg)}
+.step-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--ink12);flex-shrink:0;margin-top:4px;
+  transition:background 0.2s,transform 0.2s;
+}
+.step-item.active .step-dot{background:var(--gold-bg);transform:scale(1.3)}
+.step-text{}
+.step-num{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.step-label{font-size:12px;color:var(--ink70);line-height:1.3}
+.step-item.active .step-label{color:var(--ink);font-weight:500}
+
+.side-meta{margin-top:32px;border-top:1px solid var(--ink06);padding-top:16px;font-size:10px;color:var(--ink30);line-height:1.8}
+
+/* Mirror spacer */
+.side-mirror{width:160px;flex-shrink:0}
+
+/* ── PHONE ── */
+.phone-wrap{flex-shrink:0}
+.phone{
+  width:390px;
+  background:#fff;
+  border-radius:52px;
+  border:8px solid #D0C8BC;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.04),
+    0 50px 100px rgba(0,0,0,0.18),
+    0 12px 30px rgba(0,0,0,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  position:relative;
+}
+
+/* Splash — full phone overlay */
+#splash{
+  position:absolute;inset:0;z-index:200;
+  background:#07101A;
+  display:flex;flex-direction:column;
+  border-radius:44px;
+  overflow:hidden;
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+#splash.dismissing{opacity:0;transform:scale(1.03);pointer-events:none}
+#splashCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.splash-inner{
+  position:relative;z-index:20;
+  flex:1;display:flex;flex-direction:column;
+  padding:44px 32px 34px;
+  justify-content:space-between;
+}
+.splash-wordmark{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.28);font-weight:400}
+.splash-hero{margin-top:auto;margin-bottom:4px}
+.splash-number{
+  font-family:var(--serif);font-style:italic;
+  font-size:88px;font-weight:300;line-height:0.9;
+  color:var(--gold-bg);letter-spacing:-0.02em;
+  position:relative;
+  padding-bottom:12px;
+  opacity:0;animation:splashNumIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+}
+.splash-number::after{
+  content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,220,120,0.25),transparent);
+  animation:shimLine 2.8s ease-in-out 1.5s infinite;pointer-events:none;
+}
+.splash-vs{font-size:13px;color:rgba(255,255,255,0.35);margin-top:10px;letter-spacing:0.02em;opacity:0;animation:splashFadeUp 0.8s ease 0.9s forwards}
+.splash-mid{margin-top:auto;padding:32px 0 0}
+.splash-question{font-family:var(--serif);font-style:italic;font-size:26px;font-weight:300;line-height:1.4;color:rgba(255,255,255,0.92);opacity:0;animation:splashFadeUp 0.9s ease 1.2s forwards}
+.splash-detail{font-size:10px;color:rgba(255,255,255,0.22);letter-spacing:0.07em;margin-top:12px;opacity:0;animation:splashFadeUp 0.7s ease 1.55s forwards}
+.splash-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;background:transparent;
+  border:1px solid rgba(200,151,58,0.5);border-radius:14px;
+  padding:18px 20px;cursor:pointer;font-family:var(--sans);margin-top:auto;
+  transition:background 0.25s,border-color 0.25s,transform 0.12s;
+  opacity:0;animation:splashFadeUp 0.8s ease 1.9s forwards;
+}
+.splash-btn:hover{background:rgba(200,151,58,0.10);border-color:rgba(200,151,58,0.85)}
+.splash-btn:active{transform:scale(0.97)}
+.splash-btn-text{font-size:15px;font-weight:500;letter-spacing:0.03em;color:#fff}
+.splash-btn-icon{
+  width:34px;height:34px;border-radius:50%;background:var(--gold-bg);
+  display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
+  box-shadow:0 0 18px rgba(200,151,58,0.5);transition:box-shadow 0.25s;
+}
+.splash-btn:hover .splash-btn-icon{box-shadow:0 0 28px rgba(200,151,58,0.75)}
+.splash-legal{font-size:9px;color:rgba(255,255,255,0.16);text-align:center;margin-top:14px;letter-spacing:0.05em;opacity:0;animation:splashFadeUp 0.6s ease 2.1s forwards}
+
+@keyframes splashNumIn{from{opacity:0;transform:translateY(24px) scale(0.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splashFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimLine{0%{left:-60%}100%{left:160%}}
+
+/* Status bar */
+.status-bar{background:#fff;padding:14px 24px 7px;display:flex;justify-content:space-between;align-items:center}
+.time{font-size:13px;font-weight:600;color:var(--ink)}
+
+/* App header */
+.app-hdr{background:#fff;padding:7px 20px 13px;border-bottom:1px solid var(--ink06);display:flex;align-items:center;gap:11px}
+.app-icon{width:30px;height:30px;border-radius:8px;background:var(--gold-bg);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:600;color:#fff;flex-shrink:0}
+.app-title{font-size:13px;font-weight:500;letter-spacing:0.04em;color:var(--ink)}
+.app-sub{font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink30)}
+
+/* Back button in app header */
+.app-hdr-back{
+  display:none;align-items:center;gap:7px;cursor:pointer;
+  background:none;border:none;font-family:var(--sans);padding:0;
+}
+.app-hdr-back.visible{display:flex}
+.app-hdr-back-lbl{font-size:12px;color:var(--gold);font-weight:500}
+
+/* Phone content */
+.phone-content{height:660px;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;background:var(--ivory)}
+.phone-content::-webkit-scrollbar{display:none}
+
+/* Chapters */
+.chapter{padding:24px 22px;min-height:660px;display:none;flex-direction:column;box-sizing:border-box}
+.chapter.visible{display:flex}
+
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInLeft {from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOutLeft {from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-40px)}}
+@keyframes slideOutRight{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+.chapter.slide-in-right{display:flex;animation:slideInRight 0.38s cubic-bezier(0.25,0.46,0.45,0.94) both}
+.chapter.slide-in-left {display:flex;animation:slideInLeft  0.38s cubic-bezier(0.25,0.46,0.45,0.94) both}
+.chapter.slide-out-left{display:flex;animation:slideOutLeft  0.26s ease both;pointer-events:none}
+.chapter.slide-out-right{display:flex;animation:slideOutRight 0.26s ease both;pointer-events:none}
+
+/* Sparkle */
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(0)}}
+.spark{position:absolute;border-radius:50%;pointer-events:none;animation:sparkFly 0.8s ease-out forwards;z-index:10}
+
+/* Shimmer */
+@keyframes shimmerSweep{0%{background-position:-250% center}100%{background-position:320% center}}
+.shimmer-gold{background:linear-gradient(90deg,#9A6A10 15%,#F5E080 45%,#C8973A 55%,#9A6A10 85%);background-size:350% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerSweep 1s cubic-bezier(0.25,0.46,0.45,0.94) forwards}
+.shimmer-green{background:linear-gradient(90deg,#155438 15%,#7EEDC0 45%,#1F7A52 55%,#155438 85%);background-size:350% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerSweep 1s cubic-bezier(0.25,0.46,0.45,0.94) forwards}
+
+/* Tags */
+.tag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:4px;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;margin-bottom:16px;width:fit-content}
+.tag-gold{background:var(--gold-tint);border:1px solid rgba(184,131,30,0.35);color:var(--gold)}
+.tag-green{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+
+.ch-heading{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.3;color:var(--ink);margin-bottom:10px;font-style:italic}
+.ch-body{font-size:13px;line-height:1.7;color:var(--ink50);margin-bottom:20px}
+.spacer{flex:1}
+
+.btn-primary{
+  width:100%;background:var(--gold-bg);color:#fff;border:none;border-radius:13px;
+  padding:15px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);
+  letter-spacing:0.02em;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background 0.2s,transform 0.1s;box-shadow:0 4px 18px rgba(200,151,58,0.30);
+}
+.btn-primary:hover{background:#D4A040}
+.btn-primary:active{transform:scale(0.98)}
+
+/* ── CH 0: STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.stat-card{background:#fff;border:1px solid var(--ink12);border-radius:13px;padding:15px;text-align:center;transition:border-color 0.3s,box-shadow 0.2s}
+.stat-card:hover{border-color:rgba(184,131,30,0.35);box-shadow:0 2px 12px rgba(200,151,58,0.08)}
+.stat-val{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1;margin-bottom:4px}
+.stat-val.gold{color:var(--gold)}
+.stat-val.green{color:var(--green)}
+.stat-label{font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink30)}
+
+/* Investment slider */
+.slider-box{background:#fff;border:1px solid var(--ink12);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.slider-eyebrow{font-size:9px;letter-spacing:0.11em;text-transform:uppercase;color:var(--ink30);margin-bottom:10px}
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+input[type=range]#invSlider{
+  flex:1;height:4px;border-radius:2px;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(to right,var(--gold-bg) 50%,var(--ink12) 50%);
+  outline:none;cursor:pointer;
+}
+input[type=range]#invSlider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold-bg);border:2.5px solid #fff;box-shadow:0 2px 10px rgba(200,151,58,0.45);cursor:pointer}
+input[type=range]#invSlider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold-bg);border:2.5px solid #fff;box-shadow:0 2px 10px rgba(200,151,58,0.45);cursor:pointer;border:none}
+.slider-val-label{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--gold);min-width:78px;text-align:right;white-space:nowrap}
+.slider-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slider-result-card{border-radius:10px;padding:11px 12px;text-align:center}
+.src-fund{background:var(--gold-tint);border:1px solid rgba(184,131,30,0.25)}
+.src-index{background:var(--ivory);border:1px solid var(--ink12)}
+.src-label{font-size:9px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink30);margin-bottom:3px}
+.src-val{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.1}
+.src-val.gold-c{color:var(--gold)}
+.src-val.gray-c{color:var(--ink50)}
+.src-delta{font-size:9px;margin-top:2px;color:var(--green)}
+
+/* ── CH 1: QUIZ ── */
+.quiz-heading{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.4;color:var(--ink);margin-bottom:20px;font-style:italic}
+.quiz-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.quiz-card{background:#fff;border:1px solid var(--ink12);border-radius:11px;padding:15px;cursor:pointer;transition:border-color 0.3s,box-shadow 0.2s}
+.quiz-card:hover{box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.quiz-card.revealed{border-color:rgba(184,131,30,0.4);background:#FFFCF5}
+.q-cat{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink30);margin-bottom:5px}
+.q-text{font-size:13px;font-weight:500;color:var(--ink);line-height:1.45;margin-bottom:5px}
+.q-answer{display:none;border-radius:8px;padding:10px 12px;margin-top:9px;position:relative;overflow:visible}
+.q-answer.gold{background:var(--gold-tint)}
+.q-answer.green{background:var(--green-bg)}
+.qa-big{font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.1}
+.qa-big.gold{color:var(--gold)}
+.qa-big.green{color:var(--green)}
+.qa-sub{font-size:11px;color:var(--ink50);margin-top:3px}
+.qa-pair{display:flex;justify-content:space-around;align-items:center}
+.qa-vs{color:var(--ink30);font-size:14px}
+.qa-idx{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink50)}
+.q-hint{font-size:10px;color:var(--ink30);text-align:right;margin-top:4px}
+
+/* ── CH 2: PERFORMANCE ── */
+.quiz-heading-sm{font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.4;color:var(--ink);margin-bottom:12px;font-style:italic}
+/* Period buttons */
+.period-row{display:flex;gap:5px;margin-bottom:10px}
+.period-btn{
+  font-family:var(--sans);font-size:11px;font-weight:500;
+  padding:5px 11px;border-radius:20px;border:1px solid var(--ink12);
+  background:#fff;color:var(--ink50);cursor:pointer;transition:all 0.18s;
+}
+.period-btn:hover{border-color:rgba(184,131,30,0.4);color:var(--gold)}
+.period-btn.active{background:var(--gold-tint);border-color:rgba(184,131,30,0.5);color:var(--gold);font-weight:500}
+
+/* Performance table */
+.perf-table{background:#fff;border:1px solid var(--ink12);border-radius:12px;overflow:hidden;margin-bottom:0}
+.perf-table-head{
+  display:grid;grid-template-columns:1fr auto auto;gap:8px;
+  padding:7px 14px;background:var(--ivory);
+  font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink30);font-weight:500;
+}
+.perf-table-head span:not(:first-child){text-align:right;min-width:52px}
+.perf-row{
+  display:grid;grid-template-columns:1fr auto auto;gap:8px;
+  padding:9px 14px;border-top:1px solid var(--ink06);
+  cursor:pointer;transition:background 0.15s;align-items:center;
+}
+.perf-row:hover{background:var(--gold-pale)}
+.perf-row.active{background:var(--gold-tint)}
+.perf-row-launch{border-top:1px solid var(--ink12)!important}
+.perf-period{font-size:12px;color:var(--ink70)}
+.perf-fund{font-family:var(--serif);font-size:14px;font-weight:500;text-align:right;min-width:52px}
+.perf-fund.pos{color:var(--green)}
+.perf-fund.neg{color:#C0392B}
+.perf-idx{font-size:12px;color:var(--ink30);text-align:right;min-width:52px}
+.perf-row-launch .perf-period{font-weight:500;color:var(--ink)}
+.perf-row-launch .perf-fund{color:var(--gold)!important}
+
+.chart-wrap{background:#fff;border:1px solid var(--ink12);border-radius:11px;padding:14px 11px 10px;margin-bottom:13px}
+.chart-legend{display:flex;justify-content:center;gap:16px;margin-top:9px}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-dot{width:9px;height:9px;border-radius:2px}
+.leg-label{font-size:9px;color:var(--ink50)}
+.section-eyebrow{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink30);margin-bottom:10px;display:block}
+
+/* Flip cards */
+.flip-grid-perf{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.flip-card{cursor:pointer;perspective:900px;position:relative}
+.flip-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94);border-radius:12px}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--ink12)}
+.flip-front{background:#fff;padding:12px 14px;align-items:flex-start}
+.flip-back{transform:rotateY(180deg);border-color:transparent}
+.fpc-period{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink30);margin-bottom:4px}
+.fpc-q{font-size:12px;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:5px}
+.fpc-hint{font-size:9px;color:var(--ink30)}
+.flip-back-perf{background:var(--ink);padding:12px 14px;align-items:flex-start}
+.fpb-fund-row{display:flex;align-items:baseline;gap:5px;margin-bottom:4px}
+.fpb-fund-val{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--gold-bg);line-height:1}
+.fpb-fund-lbl{font-size:9px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em}
+.fpb-index-row{display:flex;align-items:baseline;gap:5px}
+.fpb-index-val{font-family:var(--serif);font-size:14px;font-weight:400;color:rgba(255,255,255,0.45);line-height:1}
+.fpb-index-lbl{font-size:9px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.06em}
+.fpb-diff{display:inline-block;background:rgba(200,151,58,0.2);color:var(--gold-bg);font-size:9px;font-weight:500;border-radius:4px;padding:2px 6px;margin-top:5px;letter-spacing:0.04em}
+@keyframes flipGlow{0%{box-shadow:0 0 0 0 rgba(200,151,58,0.45)}65%{box-shadow:0 0 16px 7px rgba(200,151,58,0.15)}100%{box-shadow:0 0 0 0 rgba(200,151,58,0)}}
+.flip-card.flipped{animation:flipGlow 0.75s ease-out}
+
+/* Risk */
+.risk-wrap{border:1px solid var(--ink12);border-radius:10px;overflow:hidden;margin-bottom:15px}
+.risk-toggle{width:100%;background:var(--ivory);border:none;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--sans)}
+.risk-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink50)}
+.risk-arr{color:var(--ink30);font-size:10px;transition:transform 0.3s;display:inline-block}
+.risk-body{display:none;padding:10px 14px;background:#fff;border-top:1px solid var(--ink06)}
+.risk-txt{font-size:9px;color:var(--ink30);line-height:1.75}
+
+/* Fixed CTA on ch2 */
+.fixed-cta{background:var(--ink);border-radius:17px;padding:20px 20px 18px;position:relative;overflow:hidden}
+.fixed-cta::before{content:'';position:absolute;top:-40px;right:-20px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(200,151,58,0.2) 0%,transparent 70%);pointer-events:none}
+.fixed-cta-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:15px}
+.fixed-cta-copy{flex:1;padding-right:12px}
+.fixed-cta-eyebrow{font-size:9px;letter-spacing:0.13em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:5px}
+.fixed-cta-heading{font-family:var(--serif);font-style:italic;font-size:20px;font-weight:400;line-height:1.35;color:#fff}
+.fixed-cta-badge{flex-shrink:0;background:rgba(200,151,58,0.18);border:1px solid rgba(200,151,58,0.35);border-radius:9px;padding:9px 11px;text-align:center;font-family:var(--serif);font-size:22px;font-weight:500;color:var(--gold-bg);line-height:1}
+.fixed-cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;background:var(--gold-bg);color:#fff;
+  border:none;border-radius:11px;padding:14px;
+  font-size:14px;font-weight:500;font-family:var(--sans);
+  cursor:pointer;letter-spacing:0.02em;
+  transition:background 0.2s,transform 0.1s;
+  box-shadow:0 4px 20px rgba(200,151,58,0.4);margin-bottom:10px;
+}
+.fixed-cta-btn:hover{background:#D4A040}
+.fixed-cta-btn:active{transform:scale(0.98)}
+.fixed-cta-note{font-size:9px;color:rgba(255,255,255,0.25);text-align:center;letter-spacing:0.05em}
+
+/* ── CH 3: CONTACT FORM ── */
+.contact-header{
+  background:var(--ink);margin:-24px -22px 0;
+  padding:26px 24px 22px;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.contact-header::before{content:'';position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(200,151,58,0.18) 0%,transparent 70%);pointer-events:none}
+.contact-eyebrow{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px}
+.contact-heading{font-family:var(--serif);font-style:italic;font-size:26px;font-weight:300;line-height:1.25;color:#fff;margin-bottom:0}
+.contact-hook{background:var(--gold-tint);border-bottom:1px solid rgba(184,131,30,0.2);padding:13px 22px;margin:0 -22px 22px;font-size:12px;line-height:1.65;color:var(--ink70)}
+.contact-hook strong{color:var(--gold);font-weight:500}
+
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.form-row .form-group{margin-bottom:0}
+.form-label{font-size:11px;font-weight:500;color:var(--ink70)}
+.form-optional{font-weight:400;color:var(--ink30);font-size:10px}
+.form-input,.form-textarea{
+  font-family:var(--sans);font-size:13px;color:var(--ink);
+  background:#fff;border:1px solid var(--ink12);border-radius:9px;
+  padding:11px 13px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+  resize:none;width:100%;
+}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--ink30)}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold-bg);box-shadow:0 0 0 3px rgba(200,151,58,0.12)}
+.form-chips-label{font-size:11px;font-weight:500;color:var(--ink70);margin-bottom:7px}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chip{font-family:var(--sans);font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid var(--ink12);background:#fff;color:var(--ink50);cursor:pointer;transition:all 0.18s}
+.chip:hover{border-color:rgba(184,131,30,0.4);color:var(--gold)}
+.chip.active{background:var(--gold-tint);border-color:rgba(184,131,30,0.5);color:var(--gold);font-weight:500}
+.form-submit{
+  width:100%;background:var(--gold-bg);color:#fff;
+  border:none;border-radius:12px;padding:15px 20px;
+  font-size:14px;font-weight:500;font-family:var(--sans);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background 0.2s,transform 0.1s;
+  box-shadow:0 6px 24px rgba(200,151,58,0.35);margin-bottom:12px;
+}
+.form-submit:hover{background:#D4A040}
+.form-submit:active{transform:scale(0.98)}
+.form-disclaimer{font-size:10px;color:var(--ink30);text-align:center;line-height:1.5;padding:0 8px}
+
+/* Success state */
+.contact-success{display:none;flex-direction:column;align-items:center;padding:48px 28px;text-align:center;flex:1;justify-content:center}
+.contact-success.visible{display:flex}
+.success-icon{margin-bottom:22px}
+.success-heading{font-family:var(--serif);font-size:30px;font-style:italic;font-weight:400;color:var(--ink);margin-bottom:12px}
+.success-txt{font-size:13px;line-height:1.7;color:var(--ink50);max-width:280px}
+
+/* Home bar */
+.home-bar{background:#fff;height:30px;display:flex;align-items:center;justify-content:center}
+.home-pill{width:80px;height:4px;background:rgba(0,0,0,0.12);border-radius:2px}
+
+.caption{padding:20px 16px 40px;text-align:center;font-size:11px;color:var(--ink30);line-height:1.8}
+
+@media(max-width:900px){
+  .side-nav,.side-mirror{display:none}
+  .stage{padding:20px 16px 36px}
+  .top-bar{padding:16px 20px}
+  .phone{width:360px}
+}
+@media(max-width:480px){
+  .phone{width:calc(100vw - 20px)}
+}
+
+/* ── NATIVE MOBILE (real iPhone) ─────────────────────────────────────
+   When viewed on an actual phone, strip all desktop chrome.
+   The phone frame disappears and the content fills the screen natively.
+─────────────────────────────────────────────────────────────────────── */
+@media(max-width:430px){
+  /* Hide desktop scaffolding */
+  .top-bar,.side-nav,.side-mirror,.caption,.glow{display:none!important}
+
+  /* Page becomes full-screen */
+  html,body{background:#fff;overflow:hidden;height:100%}
+  .page{min-height:100%;background:var(--ivory)}
+  .stage{padding:0;gap:0;align-items:stretch;height:100dvh;height:100vh}
+
+  /* Phone wrapper fills screen, no border/radius/shadow */
+  .phone-wrap{flex:1;display:flex;flex-direction:column;width:100%}
+  .phone{
+    width:100%!important;border-radius:0!important;border:none!important;
+    box-shadow:none!important;flex:1;display:flex;flex-direction:column;
+  }
+
+  /* Hide the fake iPhone status bar & home indicator */
+  .status-bar,.home-bar{display:none!important}
+
+  /* Real app header — sticky at top */
+  .app-hdr{
+    position:sticky;top:0;z-index:100;
+    padding:env(safe-area-inset-top, 12px) 20px 12px;
+    padding-top:max(env(safe-area-inset-top), 14px);
+    border-bottom:1px solid var(--ink06);
+    background:#fff;
+  }
+  .app-title{font-size:12px!important}
+
+  /* Content fills remaining height, scrollable */
+  .phone-content{
+    flex:1;
+    height:auto!important;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:env(safe-area-inset-bottom, 24px);
+  }
+
+  /* Chapters fill full available height */
+  .chapter{min-height:calc(100dvh - 60px);min-height:calc(100vh - 60px)}
+
+  /* Splash covers full screen on mobile */
+  #splash{border-radius:0!important}
+
+  /* Bigger touch targets on mobile */
+  .btn-primary{padding:17px;font-size:15px}
+  .fixed-cta-btn{padding:16px;font-size:15px}
+  .form-submit{padding:17px;font-size:15px}
+  .quiz-card{padding:18px}
+  .period-btn{padding:7px 14px;font-size:12px}
+
+  /* Slightly larger text for comfort */
+  .ch-heading{font-size:28px}
+  .ch-body{font-size:14px}
+  .stat-val{font-size:34px}
+  .q-text{font-size:14px}
+  .qa-big{font-size:30px}
+  .splash-number{font-size:92px}
+  .splash-question{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="page">
+
+<header class="top-bar">
+  <div class="brand-mark">
+    <div class="v-logo">V</div>
+    <div><div class="brand-name">Vontobel</div></div>
+  </div>
+  <div class="concept-badge">Interactive Paper · Concept</div>
+</header>
+
+<main class="stage">
+
+  <!-- Step nav — left -->
+  <nav class="side-nav">
+    <div class="step-item active" id="sb0" onclick="go(0)">
+      <div class="step-dot"></div>
+      <div class="step-text">
+        <div class="step-num">01</div>
+        <div class="step-label">Overview</div>
+      </div>
+    </div>
+    <div class="step-item" id="sb1" onclick="go(1)">
+      <div class="step-dot"></div>
+      <div class="step-text">
+        <div class="step-num">02</div>
+        <div class="step-label">Why EMD?</div>
+      </div>
+    </div>
+    <div class="step-item" id="sb2" onclick="go(2)">
+      <div class="step-dot"></div>
+      <div class="step-text">
+        <div class="step-num">03</div>
+        <div class="step-label">Performance</div>
+      </div>
+    </div>
+    <div class="step-item" id="sb3" onclick="go(3)">
+      <div class="step-dot"></div>
+      <div class="step-text">
+        <div class="step-num">04</div>
+        <div class="step-label">Contact</div>
+      </div>
+    </div>
+    <p class="side-meta">
+      EMD · I-Klasse USD<br>
+      Daten: Juli 2025<br>
+      Institutionelle investors CH
+    </p>
+  </nav>
+
+  <!-- Phone -->
+  <div class="phone-wrap">
+    <div class="phone">
+
+      <!-- ══ SPLASH ══ -->
+      <div id="splash">
+        <canvas id="splashCanvas"></canvas>
+        <div class="splash-inner">
+          <div class="splash-wordmark">Vontobel · Emerging Markets Debt</div>
+          <div class="splash-hero">
+            <div class="splash-number">+79.6%</div>
+            <div class="splash-vs">The index returned +61.8%.</div>
+          </div>
+          <div class="splash-mid">
+            <p class="splash-question">What if your portfolio<br>consistently beat the market?</p>
+            <p class="splash-detail">Since May 2013 · I-Class USD · Vontobel Fund EMD</p>
+          </div>
+          <button class="splash-btn" id="splashBtn" onclick="launchExperience()">
+            <span class="splash-btn-text">Discover the secret</span>
+            <span class="splash-btn-icon">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8 3l4.5 4.5L8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <p class="splash-legal">Marketing document · Past performance is not a guarantee</p>
+        </div>
+      </div>
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+            <rect x="0"  y="6"  width="3" height="6"  rx="1" fill="rgba(0,0,0,0.22)"/>
+            <rect x="4.5" y="4"  width="3" height="8"  rx="1" fill="rgba(0,0,0,0.4)"/>
+            <rect x="9"  y="2"  width="3" height="10" rx="1" fill="rgba(0,0,0,0.58)"/>
+            <rect x="13.5" y="0" width="3" height="12" rx="1" fill="rgba(0,0,0,0.82)"/>
+          </svg>
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+            <rect x="0" y="2" width="16" height="8" rx="2.5" stroke="rgba(0,0,0,0.38)" stroke-width="1" fill="none"/>
+            <rect x="16.5" y="4" width="2.5" height="4" rx="1" fill="rgba(0,0,0,0.3)"/>
+            <rect x="1" y="3" width="12" height="6" rx="1.5" fill="rgba(0,0,0,0.72)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- App header -->
+      <div class="app-hdr" id="appHdr">
+        <button class="app-hdr-back" id="backBtn" onclick="go(2)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#C8973A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="app-hdr-back-lbl">Back</span>
+        </button>
+        <div class="app-icon">V</div>
+        <div><div class="app-title" style="font-size:11px;letter-spacing:0.01em">Vontobel Emerging Markets Debt</div><div class="app-sub">Fund Insights</div></div>
+      </div>
+
+      <!-- Phone content -->
+      <div class="phone-content" id="phoneContent">
+
+        <!-- ══ CH 0: STATS + SLIDER ══ -->
+        <div class="chapter visible" id="ch0">
+          <div class="tag tag-gold">Emerging Markets Debt</div>
+          <h2 class="ch-heading">A global opportunity
+many overlook.</h2>
+          <p class="ch-body">Emerging market bonds offer attractive yields, broad diversification and historically low default rates — a market spanning 88 countries and USD 1.3 trillion.</p>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-val gold" id="sv0">88</div><div class="stat-label">Countries in universe</div></div>
+            <div class="stat-card"><div class="stat-val gold" id="sv1" style="font-size:24px">1.3 Bio.</div><div class="stat-label">USD AUM globally</div></div>
+            <div class="stat-card"><div class="stat-val green" id="sv2">0</div><div class="stat-label">Sovereign defaults since Dec '23</div></div>
+            <div class="stat-card"><div class="stat-val green" id="sv3">~5%</div><div class="stat-label">Avg. yield to maturity (index)</div></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn-primary" onclick="go(1)">
+            Explore more
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8 3l4.5 4.5L8 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- ══ CH 1: QUIZ ══ -->
+        <div class="chapter" id="ch1">
+          <div class="tag tag-green">What's behind it?</div>
+          <h3 class="quiz-heading">Three questions — three reasons.</h3>
+          <div class="quiz-stack">
+
+            <div class="quiz-card" id="qc0" onclick="reveal(0)">
+              <div class="q-cat">Yield potential</div>
+              <div class="q-text">Why do emerging market bonds offer higher yields than developed market bonds?</div>
+              <div class="q-answer gold" id="qa0">
+                <div class="qa-big gold">~5% p.a.</div>
+                <div class="qa-sub">Yield to maturity in the EMD index — significantly higher than the Bloomberg Global Aggregate. Emerging market issuers are often undervalued, offering correspondingly higher risk premiums.</div>
+              </div>
+              <div class="q-hint" id="qh0">tap to reveal ↓</div>
+            </div>
+
+            <div class="quiz-card" id="qc1" onclick="reveal(1)">
+              <div class="q-cat">Safety</div>
+              <div class="q-text">How safe are emerging market bonds, really?</div>
+              <div class="q-answer green" id="qa1">
+                <div class="qa-big green">0 Defaults</div>
+                <div class="qa-sub">Not a single sovereign default since December 2023. Historically, default rates in emerging markets are even lower than in developed markets — a widespread misconception.</div>
+              </div>
+              <div class="q-hint" id="qh1">tap to reveal ↓</div>
+            </div>
+
+            <div class="quiz-card" id="qc2" onclick="reveal(2)">
+              <div class="q-cat">Sustainability</div>
+              <div class="q-text">Does the fund fit an ESG-oriented investment strategy?</div>
+              <div class="q-answer gold" id="qa2">
+                <div class="qa-big gold">Article 8</div>
+                <div class="qa-sub">SFDR classification Article 8: the fund actively considers environmental and social characteristics — without compromising returns.</div>
+              </div>
+              <div class="q-hint" id="qh2">tap to reveal ↓</div>
+            </div>
+
+          </div>
+          <div class="spacer"></div>
+          <button class="btn-primary" onclick="go(2)">
+            See the numbers
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8 3l4.5 4.5L8 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- ══ CH 2: PERFORMANCE ══ -->
+        <div class="chapter" id="ch2">
+          <div class="tag tag-gold">The proof in numbers</div>
+          <h3 class="quiz-heading-sm">Vontobel delivers — across every time horizon.</h3>
+
+          <!-- Period selector -->
+          <div class="period-row">
+            <button class="period-btn" onclick="setPeriod('1J',this)">1 Y</button>
+            <button class="period-btn" onclick="setPeriod('3J',this)">3 Y</button>
+            <button class="period-btn" onclick="setPeriod('5J',this)">5 Y</button>
+            <button class="period-btn active" onclick="setPeriod('ALL',this)">All</button>
+          </div>
+
+          <!-- Line chart -->
+          <div class="chart-wrap" style="padding:10px 6px 8px;margin-bottom:10px">
+            <div style="position:relative;width:100%;height:160px">
+              <canvas id="perfChart" style="display:block"></canvas>
+            </div>
+            <div class="chart-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:#C8973A"></div><span class="leg-label">Vontobel EMD (I USD)</span></div>
+              <div class="leg-item"><div class="leg-dot" style="background:rgba(28,20,9,0.22)"></div><span class="leg-label">J.P. Morgan EMBI Index</span></div>
+            </div>
+          </div>
+
+          <!-- Cumulative performance table -->
+          <div class="perf-table">
+            <div class="perf-table-head">
+              <span>Period</span><span>Fund</span><span>Index</span>
+            </div>
+            <div class="perf-row" onclick="highlightPeriod('1M',this)">
+              <span class="perf-period">1 Month</span>
+              <span class="perf-fund pos">+1.4%</span>
+              <span class="perf-idx">+1.4%</span>
+            </div>
+            <div class="perf-row" onclick="highlightPeriod('YTD',this)">
+              <span class="perf-period">YTD</span>
+              <span class="perf-fund pos">+2.6%</span>
+              <span class="perf-idx">+2.1%</span>
+            </div>
+            <div class="perf-row" onclick="highlightPeriod('1J',this)">
+              <span class="perf-period">1 Year</span>
+              <span class="perf-fund pos">+13.6%</span>
+              <span class="perf-idx">+13.2%</span>
+            </div>
+            <div class="perf-row" onclick="highlightPeriod('3J',this)">
+              <span class="perf-period">3 Yr. p.a.</span>
+              <span class="perf-fund pos">+14.3%</span>
+              <span class="perf-idx">+11.0%</span>
+            </div>
+            <div class="perf-row" onclick="highlightPeriod('5J',this)">
+              <span class="perf-period">5 Yr. p.a.</span>
+              <span class="perf-fund pos">+4.6%</span>
+              <span class="perf-idx">+3.0%</span>
+            </div>
+            <div class="perf-row perf-row-launch" onclick="highlightPeriod('ALL',this)">
+              <span class="perf-period">Since inception</span>
+              <span class="perf-fund pos">+79.6%</span>
+              <span class="perf-idx">+61.8%</span>
+            </div>
+          </div>
+
+          <span class="section-eyebrow" style="margin-top:14px">What if — since inception in 2013</span>
+          <div class="slider-box">
+            <div class="slider-eyebrow">Hypothetical investment since inception 2013</div>
+            <div class="slider-row">
+              <input type="range" id="invSlider" min="100000" max="5000000" step="50000" value="1000000">
+              <span class="slider-val-label" id="invLabel">1.00 Mio.</span>
+            </div>
+            <div class="slider-result-grid">
+              <div class="slider-result-card src-fund">
+                <div class="src-label">Vontobel EMD</div>
+                <div class="src-val gold-c" id="fundResult">1.80 Mio.</div>
+                <div class="src-delta" id="fundDelta">+79.6%</div>
+              </div>
+              <div class="slider-result-card src-index">
+                <div class="src-label">J.P. Morgan Index</div>
+                <div class="src-val gray-c" id="idxResult">1.62 Mio.</div>
+                <div class="src-delta" id="idxDelta">+61.8%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="risk-wrap">
+            <button class="risk-toggle" onclick="toggleRisk()"><span class="risk-lbl">Risk notes</span><span class="risk-arr" id="rArr">▼</span></button>
+            <div class="risk-body" id="rBody"><p class="risk-txt">All data as of 28 Feb. 2026 unless otherwise stated. Past performance is not an indicator of future results. Fund returns may rise or fall due to currency fluctuations. Performance data exclude commissions and costs charged on subscription and redemption. Source: Vontobel, Bloomberg. Marketing document for institutional investors in Switzerland.</p></div>
+          </div>
+          <div class="fixed-cta">
+            <div class="fixed-cta-top">
+              <div class="fixed-cta-copy">
+                <p class="fixed-cta-eyebrow">Ready for the next step?</p>
+                <p class="fixed-cta-heading">Speak with your<br>Vontobel advisor.</p>
+              </div>
+              <div class="fixed-cta-badge">+79.6%</div>
+            </div>
+            <button class="fixed-cta-btn" onclick="go(3)">
+              Get in touch now
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7 2.5l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="fixed-cta-note">No commitment · Discreet · Personal</p>
+          </div>
+        </div>
+
+        <!-- ══ CH 3: CONTACT FORM ══ -->
+        <div class="chapter" id="ch3" style="padding:0">
+          <div class="contact-header">
+            <p class="contact-eyebrow">Vontobel · Emerging Markets Debt</p>
+            <h3 class="contact-heading">Your personal<br>conversation awaits.</h3>
+          </div>
+
+          <div id="contactFormWrap" style="padding:0 22px 28px">
+            <div class="contact-hook">
+              Takes 30 seconds. Your advisor will be in touch within 24 hours — <strong>discreet, no commitment, tailored to your situation.</strong>
+            </div>
+
+            <form onsubmit="submitContact(event)">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="Alexander" required></div>
+                <div class="form-group"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Smith" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Institution</label><input class="form-input" type="text" placeholder="Pension fund / Bank / Family office" required></div>
+              <div class="form-group"><label class="form-label">Email address</label><input class="form-input" type="email" placeholder="a.smith@institution.com" required></div>
+              <div class="form-group">
+                <label class="form-label">Message <span class="form-optional">(optional)</span></label>
+                <textarea class="form-textarea" rows="3" placeholder="e.g. "We are reviewing a 5–10% allocation to EMD and looking for active managers with proven alpha.""></textarea>
+              </div>
+              <div class="form-chips-label">My focus</div>
+              <div class="chips-row">
+                <button type="button" class="chip" onclick="toggleChip(this)">Yield enhancement</button>
+                <button type="button" class="chip" onclick="toggleChip(this)">Diversification</button>
+                <button type="button" class="chip" onclick="toggleChip(this)">ESG / Article 8</button>
+                <button type="button" class="chip" onclick="toggleChip(this)">Initial meeting</button>
+                <button type="button" class="chip" onclick="toggleChip(this)">Due Diligence</button>
+              </div>
+              <button type="submit" class="form-submit">
+                <span id="submitLabel">Request a meeting</span>
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8 3l4.5 4.5L8 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="form-disclaimer">Your data is treated confidentially and will not be shared with third parties.</p>
+            </form>
+          </div>
+
+          <!-- Success -->
+          <div class="contact-success" id="contactSuccess">
+            <div class="success-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" stroke="#C8973A" stroke-width="1.5"/><path d="M16 28l8 8 16-16" stroke="#C8973A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="success-heading">Request received.</h3>
+            <p class="success-txt">Your Vontobel advisor will be in touch within 24 hours. We look forward to the conversation.</p>
+          </div>
+        </div>
+
+      </div><!-- /phone-content -->
+      <div class="home-bar"><div class="home-pill"></div></div>
+    </div><!-- /phone -->
+  </div><!-- /phone-wrap -->
+
+  <div class="side-mirror"></div>
+</main>
+
+<p class="caption">
+  Konzeptvorschau · Vontobel Fund – Emerging Markets Debt · Interactive Paper NFC-Erlebnis<br>
+  Enddesign folgt Vontobel Brand Guidelines · Daten per Juli 2025 · Nur für institutionelle investors in CH
+</p>
+
+</div><!-- /page -->
+
+<script>
+let currentPage = 0;
+const done = [false,false,false];
+
+/* ── SPLASH ────────────────────────── */
+function launchExperience() {
+  const btn    = document.getElementById('splashBtn');
+  const splash = document.getElementById('splash');
+  const canvas = document.getElementById('splashCanvas');
+  const btnR   = btn.getBoundingClientRect();
+  const canR   = canvas.getBoundingClientRect();
+  const cx = btnR.left - canR.left + btnR.width / 2;
+  const cy = btnR.top  - canR.top  + btnR.height / 2;
+  canvas.width  = canR.width;
+  canvas.height = canR.height;
+  const ctx = canvas.getContext('2d');
+  const GOLD = ['#C8973A','#E0C060','#F5E090','#D4A840','#B8831E','#FFF0A0'];
+  const particles = [];
+  for(let i = 0; i < 90; i++){
+    const a = Math.random()*Math.PI*2;
+    const s = 2.5 + Math.random()*9;
+    particles.push({
+      x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
+      life:1,decay:0.012+Math.random()*0.022,
+      size:1.5+Math.random()*5,
+      color:GOLD[Math.floor(Math.random()*GOLD.length)],
+      streak:Math.random()>0.55
+    });
+  }
+  function animP(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive=0;
+    for(const p of particles){
+      if(p.life<=0) continue;
+      alive++;
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.18; p.vx*=0.97; p.life-=p.decay;
+      ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      if(p.streak){
+        ctx.beginPath();
+        ctx.ellipse(p.x,p.y,p.size*2.5,p.size*0.7,Math.atan2(p.vy,p.vx),0,Math.PI*2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+    if(alive>0) requestAnimationFrame(animP);
+  }
+  requestAnimationFrame(animP);
+  setTimeout(()=>{
+    splash.classList.add('dismissing');
+    setTimeout(()=>{ splash.style.display='none'; runCounters(); },720);
+  },280);
+}
+
+/* ── SLIDE TRANSITIONS ─────────────── */
+function go(n) {
+  if(n===currentPage) return;
+  const dir = n>currentPage?1:-1;
+  const outEl = document.getElementById('ch'+currentPage);
+  const inEl  = document.getElementById('ch'+n);
+  if(outEl){ outEl.classList.remove('visible'); const oc=dir>0?'slide-out-left':'slide-out-right'; outEl.classList.add(oc); setTimeout(()=>outEl.classList.remove(oc),300); }
+  if(inEl){ const ic=dir>0?'slide-in-right':'slide-in-left'; inEl.classList.add(ic); setTimeout(()=>{ inEl.classList.remove(ic); inEl.classList.add('visible'); },380); }
+  for(let i=0;i<4;i++){ const sb=document.getElementById('sb'+i); if(sb) sb.classList.toggle('active',i===n); }
+  const pc=document.getElementById('phoneContent');
+  if(pc) setTimeout(()=>{pc.scrollTop=0;},200);
+  // Back button: only visible on contact page
+  const back=document.getElementById('backBtn');
+  if(back) back.classList.toggle('visible', n===3);
+  currentPage=n;
+  if(n===0) setTimeout(runCounters,280);
+  if(n===2&&!chartBuilt) setTimeout(buildChart,290);
+}
+
+/* ── COUNTERS ──────────────────────── */
+function animCount(id,from,to,dur,fmt){
+  const el=document.getElementById(id); if(!el) return;
+  const start=performance.now();
+  function tick(now){ const t=Math.min((now-start)/dur,1); const e=1-Math.pow(1-t,3); el.textContent=fmt(from+(to-from)*e); if(t<1) requestAnimationFrame(tick); else el.textContent=fmt(to); }
+  requestAnimationFrame(tick);
+}
+function runCounters(){
+  animCount('sv0',0,88,1100,v=>Math.round(v).toString());
+  animCount('sv1',0,1.3,1000,v=>v.toFixed(1)+' Tn.');
+  animCount('sv3',0,5,1050,v=>'~'+Math.round(v)+'%');
+  const sv2=document.getElementById('sv2'); if(sv2){sv2.style.opacity='0';setTimeout(()=>{sv2.style.transition='opacity 0.4s';sv2.style.opacity='1';},300);}
+}
+window.addEventListener('DOMContentLoaded',()=>setTimeout(runCounters,400));
+
+/* ── SLIDER ────────────────────────── */
+(function(){
+  const FR=0.796, IR=0.618; // real data from Vontobel website
+  function fmt(v){ return v>=1000000?(v/1000000).toFixed(2).replace('.',',')+' M.':(v/1000).toFixed(0)+' K.'; }
+  function update(){
+    const inv=parseInt(slider.value);
+    const pct=(inv-slider.min)/(slider.max-slider.min)*100;
+    slider.style.background=`linear-gradient(to right,var(--gold-bg) 0%,var(--gold-bg) ${pct}%,var(--ink12) ${pct}%,var(--ink12) 100%)`;
+    document.getElementById('invLabel').textContent=fmt(inv);
+    document.getElementById('fundResult').textContent=fmt(inv*(1+FR));
+    document.getElementById('idxResult').textContent=fmt(inv*(1+IR));
+  }
+  const slider=document.getElementById('invSlider');
+  slider.addEventListener('input',update); update();
+})();
+
+/* ── LINE CHART ─────────────────────── */
+let chartBuilt=false, lineChart=null;
+
+// Yearly index (rebased 100 at launch May 2013), based on real annual returns from Vontobel website
+const ALL_LABELS=['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','Now'];
+const ALL_FUND  =[100,98,102,100,113,132,123,141,143,144,116,132,150,179.6];
+const ALL_INDEX =[100,96,99,97,107,118,113,130,137,134,110,122,131,161.8];
+
+const PERIODS={
+  '1J':{
+    labels:['Feb\'25','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan\'26','Feb\'26'],
+    fund:[150,152,154,157,159,162,160,163,167,170,168,172,175,179.6],
+    idx: [131,132,134,136,137,139,138,140,143,145,143,146,148,161.8]
+  },
+  '3J':{start:10}, // from 2021
+  '5J':{start:8},  // from 2019
+  'ALL':{start:0}
+};
+
+function getDataForPeriod(p){
+  let labels,fund,idx;
+  if(p==='1J'){ labels=PERIODS['1J'].labels; fund=PERIODS['1J'].fund; idx=PERIODS['1J'].idx; }
+  else { const s=PERIODS[p].start; labels=ALL_LABELS.slice(s); fund=ALL_FUND.slice(s); idx=ALL_INDEX.slice(s); }
+  return {
+    labels,
+    datasets:[
+      {data:fund,borderColor:'#C8973A',borderWidth:2.2,backgroundColor:'rgba(200,151,58,0.08)',fill:true,tension:0.38,pointRadius:0,pointHitRadius:14},
+      {data:idx, borderColor:'rgba(28,20,9,0.28)',borderWidth:1.5,backgroundColor:'transparent',fill:false,tension:0.38,pointRadius:0,pointHitRadius:14}
+    ]
+  };
+}
+
+function buildChart(){
+  chartBuilt=true;
+  const canvas=document.getElementById('perfChart');
+  if(!canvas||typeof Chart==='undefined') return;
+  const wrap=canvas.parentElement;
+  const w=wrap?wrap.offsetWidth||330:330;
+  canvas.width=w; canvas.height=160;
+  const ctx=canvas.getContext('2d');
+  lineChart=new Chart(ctx,{
+    type:'line',
+    data:getDataForPeriod('ALL'),
+    options:{
+      responsive:false,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#1C1409',titleColor:'rgba(255,255,255,0.55)',
+          bodyColor:'#E0B050',padding:9,cornerRadius:7,
+          callbacks:{
+            title:items=>items[0].label,
+            label:c=>(c.datasetIndex===0?'▲ Fund: ':'  Index: ')+c.parsed.y.toFixed(1)
+          }
+        }
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{color:'rgba(28,20,9,0.35)',font:{size:8,family:"'DM Sans',sans-serif"},maxTicksLimit:6,maxRotation:0},border:{display:false}},
+        y:{grid:{color:'rgba(28,20,9,0.05)'},ticks:{color:'rgba(28,20,9,0.35)',font:{size:8,family:"'DM Sans',sans-serif"},callback:v=>v.toFixed(0)},border:{display:false}}
+      },
+      animation:{duration:600,easing:'easeOutQuart'}
+    }
+  });
+}
+
+function setPeriod(p,btn){
+  document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(!lineChart) return;
+  lineChart.data=getDataForPeriod(p); lineChart.update();
+}
+
+function highlightPeriod(p,row){
+  document.querySelectorAll('.perf-row').forEach(r=>r.classList.remove('active'));
+  row.classList.add('active');
+  const map={'1M':'ALL','YTD':'ALL','1J':'1J','3J':'3J','5J':'5J','ALL':'ALL'};
+  const target=map[p]||'ALL';
+  const btn=document.querySelector('.period-btn[onclick*="\''+target+'\'"]');
+  if(btn) setPeriod(target,btn);
+}
+function spawnSparks(container){
+  const colors=['#C8973A','#F0D070','#E8C87A','#1F7A52','#7EEDC0','#B8831E'];
+  for(let i=0;i<14;i++){
+    const s=document.createElement('div'); s.className='spark';
+    const angle=(i/14)*Math.PI*2+(Math.random()-0.5)*0.4;
+    const dist=24+Math.random()*38;
+    s.style.setProperty('--sx',(Math.cos(angle)*dist)+'px');
+    s.style.setProperty('--sy',(Math.sin(angle)*dist)+'px');
+    const sz=3+Math.random()*4; s.style.width=sz+'px'; s.style.height=sz+'px';
+    s.style.left=(50+(Math.random()-0.5)*30)+'%'; s.style.top=(40+(Math.random()-0.5)*20)+'%';
+    s.style.background=colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDelay=(Math.random()*0.18)+'s';
+    container.appendChild(s); setTimeout(()=>s.remove(),1000);
+  }
+}
+function reveal(i){
+  if(done[i]) return; done[i]=true;
+  const qa=document.getElementById('qa'+i),qh=document.getElementById('qh'+i),qc=document.getElementById('qc'+i);
+  if(qa){ qa.style.display='block'; const big=qa.querySelector('.qa-big'); if(big){ const cls=big.classList.contains('gold')?'shimmer-gold':'shimmer-green'; big.classList.add(cls); setTimeout(()=>{big.classList.remove(cls);big.style.webkitTextFillColor='';},1050); } spawnSparks(qa); }
+  if(qh) qh.style.display='none';
+  if(qc) qc.classList.add('revealed');
+}
+
+/* ── FLIP CARDS ────────────────────── */
+function flipPerf(el){ if(!el.classList.contains('flipped')) el.classList.add('flipped'); }
+
+/* ── RISK TOGGLE ───────────────────── */
+function toggleRisk(){ const b=document.getElementById('rBody'),a=document.getElementById('rArr'); if(!b) return; const open=b.style.display==='block'; b.style.display=open?'none':'block'; if(a) a.style.transform=open?'':'rotate(180deg)'; }
+
+/* ── CONTACT FORM ──────────────────── */
+function toggleChip(el){ el.classList.toggle('active'); }
+function submitContact(e){
+  e.preventDefault();
+  const lbl=document.getElementById('submitLabel');
+  const btn=e.target.querySelector('.form-submit');
+  lbl.textContent='Sending…'; btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('contactFormWrap').style.display='none';
+    document.getElementById('contactSuccess').classList.add('visible');
+  },900);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</body>
+</html>
